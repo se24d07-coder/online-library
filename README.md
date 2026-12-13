@@ -5,17 +5,18 @@
 Шаардлага: **PHP 8.3+**, **Composer** (XAMPP-ийн PHP байхад болно).
 
 ```bat
-composer create-project laravel/laravel online-library
+git clone https://github.com/se24d07-coder/online-library.git
 cd online-library
-```
-
-Энэ zip-ийн **бүх агуулгыг** `online-library` хавтас руу хуулж, давхцсан файлуудыг **дарж бичнэ** (Replace).
-Дараа нь:
-
-```bat
+composer install
+copy .env.example .env
+php artisan key:generate
+type nul > database\database.sqlite
 php artisan migrate:fresh --seed
 php artisan serve
 ```
+
+`php -v` нь 8.3-аас доош (жишээ нь XAMPP-ийн 8.2) байвал PHP 8.4-ийг суулгана: `winget install PHP.PHP.NTS.8.4`.
+Шинэ PHP-ийн `php.ini`-д `curl, fileinfo, mbstring, openssl, pdo_sqlite, sqlite3, zip, intl` extension-уудыг асаасан байх ёстой.
 
 Хөтөч дээр http://127.0.0.1:8000 хаягийг нээнэ.
 
