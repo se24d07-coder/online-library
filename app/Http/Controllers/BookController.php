@@ -22,7 +22,13 @@ class BookController extends Controller
     {
         $library->expireOverdueReservations();
 
-        $categories = Cache::rememberForever('categories', fn () => Category::orderBy('name')->get());
+        // Laravel 13 нь cache-ээс PHP объект задлахыг хориглодог (config/cache.php: serializable_classes),
+        // тиймээс Eloquent model биш энгийн массив хадгална.
+        $categories = collect(Cache::rememberForever('categories', fn () => Category::orderBy('name')
+            ->get(['id', 'name'])
+            ->map(fn ($c) => ['id' => $c->id, 'name' => $c->name])
+            ->all()
+        ))->map(fn (array $c) => (object) $c);
 
         return view('books.index', [
             'categories' => $categories,
