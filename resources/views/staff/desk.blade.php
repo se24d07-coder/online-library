@@ -2,6 +2,9 @@
 @section('title', 'Ажилтны ширээ')
 
 @section('content')
+@if ($errors->any())
+    <div class="alert alert-danger">{{ $errors->first() }}</div>
+@endif
 <div class="card border-0 shadow-sm mb-4">
     <div class="card-body">
         <h1 class="h4"><i class="bi bi-upc-scan"></i> Гишүүн хайх</h1>

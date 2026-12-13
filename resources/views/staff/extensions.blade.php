@@ -2,6 +2,9 @@
 @section('title', 'Сунгалтын хүсэлт')
 
 @section('content')
+@if ($errors->any())
+    <div class="alert alert-danger">{{ $errors->first() }}</div>
+@endif
 <h1 class="h4 mb-3"><i class="bi bi-calendar-plus"></i> Хугацаа сунгах хүсэлтүүд
     <span class="badge bg-warning text-dark" id="pendingCount">{{ $pending->count() }}</span></h1>
 <p class="text-muted small">Шинэ хүсэлт ирэхэд баруун доод буланд мэдэгдэл гарч, хонх дээр тоо нэмэгдэнэ.</p>

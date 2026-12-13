@@ -26,6 +26,9 @@ class ExtensionController extends Controller
         $data = $request->validate([
             'decision' => ['required', 'in:approve,reject'],
             'note' => ['nullable', 'string', 'max:255'],
+        ], [
+            'decision.*' => 'Шийдвэр буруу байна (зөвшөөрөх эсвэл татгалзах).',
+            'note.max' => 'Тайлбар 255 тэмдэгтээс ихгүй байна.',
         ]);
 
         try {
