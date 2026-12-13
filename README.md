@@ -2,7 +2,7 @@
 
 ## 1. Суулгах (Windows)
 
-Шаардлага: **PHP 8.3+**, **Composer** (XAMPP-ийн PHP байхад болно).
+Шаардлага: **PHP 8.3+**, **Composer**, **Git**. XAMPP-ийн PHP 8.2 хангалтгүй.
 
 ```bat
 git clone https://github.com/se24d07-coder/online-library.git
